@@ -192,7 +192,7 @@ def prepare_print_source(app, docname, source):
             source[0] = source[0].replace(':caption:', ':maxdepth: 1\n:caption:', 3)
     if app.builder.format == 'html':
         source[0] = source[0].replace(
-            'src="../../_static/', 'src="https://www.faccts.de/docs/orca/7.0/manual/_static/',
+            'src="../../_static/', 'src="https://orca-manual.mpi-muelheim.mpg.de/_static/',
         )
 
 
