@@ -60,7 +60,11 @@
   window.addEventListener("scroll", scheduleUpdate, {passive: true});
   window.addEventListener("resize", scheduleUpdate);
   window.addEventListener("hashchange", followPermalink);
-  window.addEventListener("pageshow", followPermalink);
+  // A slow image can finish loading after the reader has already scrolled.
+  // Only restore the hash here when returning from the back/forward cache.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) followPermalink();
+  });
   link.addEventListener("focus", updateLink);
   link.addEventListener("click", updateLink);
   followPermalink();
