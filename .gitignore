@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+/build/
+/orca_manual_7_0_0.pdf
+/tex/*-proof.*
+/faccts-7.0/bibliography.html
+/faccts-7.0/**/*.md

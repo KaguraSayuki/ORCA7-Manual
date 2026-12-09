@@ -1,0 +1,25 @@
+% The print edition sets chapter numbers and titles flush right.
+\makeatletter
+\newif\ifOrcaAppendix
+\AddToHook{cmd/appendix/after}{\OrcaAppendixtrue}
+% The title, contents, and credits precede a fresh roman page sequence.
+\AtBeginDocument{\hypersetup{pageanchor=false}}
+\AddToHook{cmd/frontmatter/after}{\hypersetup{pageanchor=true}}
+\newcommand*\OrcaPrintHeading[1]{%
+  {\raggedleft\sffamily\bfseries\fontsize{14}{18}\selectfont #1\par}%
+  \nobreak\vspace{34bp}}
+\renewcommand*\@makechapterhead[1]{%
+  \begingroup\parindent\z@\normalfont
+  \if@mainmatter
+    \vspace*{1bp}\hrule height .6bp\nobreak\vspace{13bp}%
+    {\raggedleft\sffamily\bfseries\large
+     \ifOrcaAppendix 附录~\thechapter\else 第~\thechapter~章\fi\par}%
+    \nobreak\vspace{12bp}\hrule height .6bp\nobreak\vspace{29bp}%
+  \else
+    \vspace*{18bp}%
+  \fi
+  \OrcaPrintHeading{#1}\endgroup}
+\renewcommand*\@makeschapterhead[1]{%
+  \vspace*{18bp}\OrcaPrintHeading{#1}}
+\addto\captionsenglish{\renewcommand*\chaptername{章}\renewcommand*\appendixname{附录}}
+\makeatother
