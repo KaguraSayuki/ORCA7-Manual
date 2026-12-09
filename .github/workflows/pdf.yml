@@ -1,0 +1,56 @@
+name: Build Chinese PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'zh/**'
+      - 'faccts-7.0/_images/**'
+      - 'faccts-7.0/images/**'
+      - 'tex/conf.py'
+      - 'tex/orca_references.py'
+      - 'tex/references.json'
+      - 'tex/index-terms.json'
+      - 'tex/requirements-common.txt'
+      - 'tex/requirements.txt'
+      - 'tex/orca_latex.py'
+      - 'tex/build.py'
+      - 'tex/*.tex'
+      - 'tex/cover-graphic.pdf'
+      - '.github/workflows/pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            tex/requirements-common.txt
+            tex/requirements.txt
+      - run: python -m pip install -r tex/requirements.txt
+      - run: python tex/build.py --tex-only
+      - name: Compile the manual with XeLaTeX
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # 4.1.0
+        with:
+          texlive_version: '2026'
+          working_directory: build/latex
+          root_file: orca7-zh.tex
+          latexmk_use_xelatex: true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: orca7-zh-pdf
+          path: build/latex/orca7-zh.pdf
+          if-no-files-found: error
+          compression-level: 0
