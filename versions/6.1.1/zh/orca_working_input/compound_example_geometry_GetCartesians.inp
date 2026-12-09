@@ -1,0 +1,23 @@
+# ----------------------------------------------------
+# This is a script to check the GetCartesians function
+# NOTE: It always return it in Bohrs!
+# -----------------------------------------------------
+*xyz 0 1
+  O      -1.69296787   -0.05579265    0.00556629
+  H      -2.01296504    0.84704339   -0.01586469
+  H      -0.73325076    0.04238910    0.00084302
+*
+
+%Compound
+  Geometry myGeom;
+  Variable CC;
+  New_Step
+    !BP86
+  Step_End
+  myGeom.Read();
+  CC = myGeom.GetCartesians();
+  for i from 0 to CC.GetDim1()-1 Do
+    print("%12.9lf  %12.9lf  %12.9lf\n", 
+    CC[i][0], CC[i][1], CC[i][2]);
+  endFor
+End

@@ -1,0 +1,12 @@
+*xyz 0 1
+  H 0.0 0.0 0.0
+  H 0.0 0.0 0.8
+*
+%Compound
+  new_step
+    !BP86
+  step_end
+  alias lala;
+  print("Basaenames[0]: %s\n", basenames[0]);
+  print("Basaenames[1]: %s\n", basenames[lala]);
+End

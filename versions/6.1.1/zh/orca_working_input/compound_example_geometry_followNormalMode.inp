@@ -1,0 +1,21 @@
+# ----------------------------------------------------
+# This is a script to check the followNormalMode function
+# -----------------------------------------------------
+*xyz 0 1
+  O      -1.69296787   -0.05579265    0.00556629
+  H      -2.01296504    0.84704339   -0.01586469
+  H      -0.73325076    0.04238910    0.00084302
+*
+
+%Compound
+  Geometry myGeom;
+  Variable CC, normalModes;
+  Variable res = -1;
+  New_Step
+    !BP86 Freq
+  Step_End
+  myGeom.Read();
+  myGeom.FollowNormalMode(vibrationSN=7, scalingFactor=0.8);
+  CC = myGeom.GetCartesians();
+  CC.PrintMatrix();
+End

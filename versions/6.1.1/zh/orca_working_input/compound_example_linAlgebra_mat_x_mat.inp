@@ -1,0 +1,31 @@
+# ----------------------------------------------------
+# This is an example script for matrix multiplication
+# -----------------------------------------------------
+%Compound
+  Variable Dim=3;
+  Variable A[Dim][Dim];
+  Variable invertA;
+  Variable C;
+  Variable D;
+  Variable res=-1;
+  for i from 0 to Dim-1 Do
+    for j from 0 to Dim-1 Do
+      if (i=j) then
+        A[i][j] = i+1;
+      else
+        A[i][j] =  0.0;
+      EndIf
+    EndFor
+  EndFor
+  A.invertMatrix(invertA);
+  A.PrintMatrix(); 
+  invertA.PrintMatrix();
+  C = Mat_x_Mat(A,invertA,false, false, 1.0, 1.0);
+  C.PrintMatrix();
+  C = Mat_x_Mat(A, invertA, true, true, 1.0, 1.0);
+  C.PrintMatrix();
+  C = Mat_x_Mat(A, invertA, false, false, 2.0);
+  C.PrintMatrix();
+  C = Mat_x_Mat(A, invertA, false, false, 2.0, 3.0);
+  C.PrintMatrix();
+End

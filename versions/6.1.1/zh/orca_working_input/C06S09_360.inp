@@ -1,0 +1,14 @@
+! def2-TZVP def2-TZVP/C SmallPrint Opt
+! moread
+%moinp "Test-CASSCF-MP2-H2CO.mp2nat"
+
+%casscf nel         6
+        norb        6
+        end
+
+* int 0 1
+    C  0 0 0 0.00   0.0    0.00
+    O  1 0 0 1.20   0.0    0.00
+    H  1 2 0 1.10 120.0    0.00
+    H  1 2 3 1.10 120.0  180.00
+*

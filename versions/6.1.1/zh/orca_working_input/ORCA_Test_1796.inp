@@ -1,0 +1,16 @@
+#
+# This a script to check Compound 'break' command
+#
+%Compound
+print(" Test for 'break'\n");
+print(" It should print 0, 1 and 2\n");
+for i from 0 to 6 Do
+  if (2*i > 4) then
+    break
+  endIF
+  print("index: %d\n", i);
+EndFor
+
+print("Continued outside the 'for' loop\n");
+
+End

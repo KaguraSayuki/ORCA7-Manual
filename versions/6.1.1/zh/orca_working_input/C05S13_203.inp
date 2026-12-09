@@ -1,0 +1,11 @@
+! HF def2-SVP XYZFile
+ 
+%plots Format Cube
+       MO("CO-4.cube",4,0);
+       MO("CO-8.cube",8,0);
+       end
+
+*xyz 0 1
+ C  0  0  0
+ O  0  0  1.13
+*

@@ -1,0 +1,16 @@
+! B3LYP def2-TZVP TightSCF 
+
+* int 0 1
+C  0 0 0  0 0 0
+C  1 0 0  1.35 0 0
+H  1 2 0  1.1 120 0
+H  1 2 3  1.1 120 180
+H  2 1 3  1.1 120 0
+H  2 1 3  1.1 120 180
+*
+
+%eprnmr  
+  Ori    = GIAO
+  Nuclei = all C { shift }
+  Nuclei = all H { shift }
+  end

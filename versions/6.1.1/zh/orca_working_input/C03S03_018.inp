@@ -1,0 +1,12 @@
+# Sulfur hexafluoride (SF6), point group Oh.
+! BP86 def2-SVP
+%Sym SymThresh 0.1 End
+* xyz 0 1
+S   0.00   0.00   0.00
+F   1.56   0.00   0.00
+F  -1.56   0.00   0.00
+F   0.00   1.56   0.00
+F   0.00  -1.56   0.00
+F   0.00   0.00   1.56
+F   0.00   0.00  -1.56
+*

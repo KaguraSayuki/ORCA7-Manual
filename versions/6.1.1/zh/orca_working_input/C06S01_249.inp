@@ -1,0 +1,10 @@
+# A water dimer
+! BP86 def2-SVP
+
+% pointcharges "pointcharges.pc"
+
+* xyz 0 1
+O    1.4190    0.0000    0.0597
+H    1.6119    0.0000   -0.8763
+H    0.4450    0.0000    0.0898
+*

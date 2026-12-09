@@ -1,0 +1,12 @@
+! aug-cc-pVDZ IH-FSMR-CCSD
+!CPCM(water)
+%mdci
+NROOTS 8
+DoSOLV true
+DTol 1e-10
+end
+*xyz 0 1
+O       0.0000  0.0000  0.1173
+H       0.0000  0.7572 -0.4692
+H       0.0000 -0.7572 -0.4692
+*

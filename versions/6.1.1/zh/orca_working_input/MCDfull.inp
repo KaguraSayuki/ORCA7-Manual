@@ -1,0 +1,11 @@
+! B3LYP def2-QZVPP
+
+%tddft
+    TDA False
+    nroots 10
+    DoSOC True
+    DoMCD True
+    DoDipoleVelocity True
+    DoFullSemiClassical True
+    B 50000.0, 0.0
+end

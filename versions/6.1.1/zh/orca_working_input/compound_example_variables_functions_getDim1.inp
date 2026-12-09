@@ -1,0 +1,26 @@
+# ----------------------------------------------------
+# This is an example script for 
+#  Variable functions
+# -----------------------------------------------------
+%Compound
+  Variable dim1, dim2, size;
+  Variable A;
+  Variable B[3];
+  Variable C[3][2];
+
+  print("----------------------------------------\n");
+  print("          Results for scalar  \n");
+  print("Dim1 : %d (it should print 1)\n", A.GetDim1());
+  print("Dim2 : %d (it should print 1)\n", A.GetDim2());
+  print("Size : %d (it should print 1)\n", A.GetSize());
+  print("----------------------------------------\n");
+  print("          Results for 1D-Array  \n");
+  print("Dim1 : %d (it should print 3)\n", B.GetDim1());
+  print("Dim2 : %d (it should print 1)\n", B.GetDim2());
+  print("Size : %d (it should print 3)\n", B.GetSize());
+  print("----------------------------------------\n");
+  print("          Results for 2D-Array  \n");
+  print("Dim1 : %d (it should print 3)\n", C.GetDim1());
+  print("Dim2 : %d (it should print 2)\n", C.GetDim2());
+  print("Size : %d (it should print 6)\n", C.GetSize());
+End

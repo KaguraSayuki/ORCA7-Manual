@@ -1,0 +1,16 @@
+# ----------------------------------------------------
+# This is an example script for GoTo
+# (It should print only 0,1,2,3)
+# -----------------------------------------------------
+%Compound
+  Variable TCut=3;
+  Variable Done;
+  for i from 0 to 6 Do
+    print("Index: %d\n", i);
+    if (i >= TCut) then
+      GoTo Done;
+    EndIf
+  EndFor
+  Done:
+    print("Done\n");
+End

@@ -1,0 +1,43 @@
+!MR-EOM DKH-Def2-TZVPP ExtremeSCF DKH
+
+%method frozencore fc_ewin end
+
+%casscf
+  nel 8
+  norb 6
+  mult 5
+  nroots 12
+  weights[0] = 0.7, 0.7, 0.7, 0.7, 0.7, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5
+  etol 1e-12
+  gtol 1e-12
+end
+
+%mdci
+  ewin -6, 10000
+  MaxIter 300
+  STol 1e-12
+end
+
+%mrci
+  ewin -6, 10000
+  MaxIter 200
+  newblock 5 *
+    nroots 15
+    refs cas(8,6) end
+  end
+  newblock 3 *
+    nroots 90
+    refs cas(8,6) end
+  end
+  newblock 1 *
+    nroots 55
+    refs cas(8,6) end
+  end
+  soc
+    dosoc true  #include spin-orbit coupling effects
+  end
+end
+
+* xyz 0 5
+  Fe 0.000000 0.000000 0.000000
+end

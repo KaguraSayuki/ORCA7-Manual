@@ -1,0 +1,14 @@
+!B3LYP DEF2-TZVP TIGHTSCF ESD(MCD) 
+
+%TDDFT NROOTS 40
+       TDA FALSE
+END
+
+%ESD    GSHESSIAN "pbq.hess"
+        Hessflag AHAS
+        DOHT    TRUE
+        STATES 1
+        B 50000.0
+END
+
+* xyzfile 0 1 pbq.xyz

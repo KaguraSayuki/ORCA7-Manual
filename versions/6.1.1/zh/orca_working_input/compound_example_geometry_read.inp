@@ -1,0 +1,18 @@
+# ----------------------------------------------------
+# This is a script to check the Read function for 
+#   geometries
+# -----------------------------------------------------
+*xyz 0 1
+  O      -1.69296787   -0.05579265    0.00556629
+  H      -2.01296504    0.84704339   -0.01586469
+  H      -0.73325076    0.04238910    0.00084302
+*
+
+%Compound
+  Geometry myGeom;
+  Variable CC;
+  New_Step
+    !BP86 opt
+  Step_End
+  myGeom.Read(propertySN=2);
+End

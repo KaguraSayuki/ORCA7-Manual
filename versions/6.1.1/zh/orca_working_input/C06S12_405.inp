@@ -1,0 +1,18 @@
+!cc-pvtz pal4
+%MaxCore 16000
+%casscf
+    nel 8
+    norb 58
+    nroots 1
+    mult 1
+    maxiter 1
+    CIStep DMRGCI
+    DMRG
+        maxM 5000
+    end
+end
+
+* xyz 0 1
+C 0 0 -0.621265
+C 0 0  0.621265
+*

@@ -1,0 +1,17 @@
+!B3LYP def2-QZVPP
+
+%CIS
+  Nroots 4
+  Tda false
+  Docd true
+  DoDipoleLength true
+  DoDipoleVelocity true
+  DoFullSemiclassical true
+END
+
+* xyz 0 1
+  O   0.00292203187063     -0.00094788357265      0.00607763745451
+  H  -0.01058222980812      0.00702286262037      0.97110447138368
+  O   1.43049571483128     -0.00638910838156     -0.24427444074129
+  H   1.54056670040621     -0.87944353346616     -0.64068822569690
+*

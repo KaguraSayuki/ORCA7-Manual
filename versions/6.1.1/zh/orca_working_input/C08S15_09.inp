@@ -1,0 +1,23 @@
+...
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidht is:			50.00 cm-1
+Number of points:				131072
+Maximum time:					1592.65 fs
+Spectral resolution:				3.33 cm-1
+Temperature used:				298.15 K
+Z value:					5.099843e-42
+Energy difference:				41049.37 cm-1
+Reference transition dipole (x,y,z):		(0.00004 0.00000),
+                                    		(0.00002 0.00000),
+                                    		(-0.00058 0.00000) 
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+Computing the Fourier Transform:		...done
+
+The calculated fluorescence rate constant is	1.688355e+06 s-1*
+with 0.00% from FC and 100.00% from HT
+
+*The rate is multiplied by the square of the refractive index
+
+The fluorescence spectrum was saved in		BASENAME.spectrum

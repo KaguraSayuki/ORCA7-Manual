@@ -1,0 +1,29 @@
+!MR-EOM AUG-CC-PVTZ EXTREMESCF
+
+%casscf
+  nel 2
+  norb 2
+  nroots 1
+  mult 3
+end
+
+%mdci
+  MaxIter 300
+  STol 1e-12
+end
+
+%mrci
+  newblock 1 *
+    nroots 3
+    refs cas(2,2) end
+  end
+  newblock 3 *
+    nroots 1
+    refs cas(2,2) end
+  end
+end
+
+* xyz 0 3
+  O  0.00000000    -0.00000000    -0.60500000
+  O -0.00000000     0.00000000     0.60500000
+*

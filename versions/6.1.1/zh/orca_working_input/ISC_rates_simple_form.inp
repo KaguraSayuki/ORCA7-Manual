@@ -1,0 +1,8 @@
+!ESD(ISC) NOITER
+%ESD
+  ISCISHESSIAN  "ANT_S1.hess"
+  ISCFSHESSIAN  "ANT_T1.hess"
+  DELE          11548
+  SOCME         0.0, 2.33e-5
+END
+* XYZFILE 0 1 ANT_T1.xyz

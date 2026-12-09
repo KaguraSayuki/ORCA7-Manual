@@ -1,0 +1,24 @@
+# Compound Example on GoTo usage
+# Efficient ON/OFF switch
+
+%Compound
+  Variable switch="OFF";
+  Variable turnOff, turnOn, loopEnd;
+  Variable maxIter = 10;
+  for i from 0 to maxIter do
+    if (switch="ON") then
+      GoTo turnOff;
+    else
+      GoTo turnOn;
+    endIf
+    turnOff:
+      print("Switch: %s\n", switch);
+      switch="OFF";
+      GoTo loopEnd;
+    turnON:
+      print("Switch: %s\n", switch);
+      switch="ON";
+      GoTo loopEnd;
+    loopEnd:
+  EndFor
+End

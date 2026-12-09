@@ -1,0 +1,25 @@
+! ANO-pVDZ VeryTightSCF NoPop Conv 
+
+%casscf nel      5  
+        norb     5
+        nroots   2  
+        mult     2
+        end
+
+%mrci  CIType      MRCI
+       NewBlock 2 * 
+         excitations none
+         NRoots 15 
+         refs CAS(5,5) end 
+         end
+       NewBlock 4 * 
+         excitations none
+         NRoots 15 
+         refs CAS(5,5) end 
+         end
+       end
+
+* xyz 0 2
+C  0 0 0
+H  0 0 1.15
+*

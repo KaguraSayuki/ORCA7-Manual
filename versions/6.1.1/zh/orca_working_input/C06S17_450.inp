@@ -1,0 +1,16 @@
+! RKS BP86 SV(P) def2/J  RI TightScf MTR
+
+%mtr
+   HessName "water.hess"
+   modetype normal
+   mlist 6,7
+   rsteps   10,0
+   lsteps   0, 10
+   ddnc     0.9091932, 0.9723073
+end
+
+* xyz 0 1
+O        0.000000      0.000000      0.000000
+H        0.000000      0.607566      0.770693
+H        0.000000      0.607566     -0.770693
+*

@@ -1,0 +1,19 @@
+# ----------------------------------------------------
+# This is an example script for matrix times scalar 
+# -----------------------------------------------------
+%Compound
+  Variable Dim=3;
+  Variable A[Dim][Dim];
+  Variable alpha=2.0;
+  Variable C;
+  for i from 0 to Dim-1 Do
+    for j from 0 to Dim-1 Do
+        A[i][j] = i+j;
+    EndFor
+  EndFor
+  A.PrintMatrix();
+  C = Mat_x_Scal(alpha,A);
+  A = Mat_x_Scal(alpha,A);
+  A.PrintMatrix();
+  C.PrintMatrix();
+End

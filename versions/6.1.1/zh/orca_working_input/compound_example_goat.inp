@@ -1,0 +1,16 @@
+# Example for the usage of GOAT objects in compound
+#  
+# NOTE:  The file 'test.finalensemble.xyz'
+#        should be availablie in the directory
+%Compound
+  goat myGoat;
+  variable myFilename;
+  myGoat.Set_Basename("test");
+  myGoat.ParseEnsemblefile();
+  for myGeomID from 1 to myGoat.Get_Num_of_Geometries() Do
+    write2String(myFilename, "goatGeom_%d.xyz", myGeomID);
+    myGoat.WriteXYZFile(geomID=myGeomID, filename=myFilename);
+    print("geomID: %d Energy: %lf\n", myGeomID, myGoat.Get_Energy(geomID=myGeomID));
+  EndFor
+  myGoat.Print();
+EndRun

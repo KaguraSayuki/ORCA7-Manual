@@ -1,0 +1,12 @@
+*xyz 0 1
+  O   0.00000000000000      0.05591162058341      0.05591162058342
+  H   0.00000000000000     -0.06629333722358      1.01038171664016
+  H   0.00000000000000      1.01038171664017     -0.06629333722358
+*
+
+%Compound "semiNumericalPolarizability.cmp"
+  with 
+    method      = "MP2";
+    basis       = "aug-cc-pVDZ cc-pVDZ/C";
+    restOfInput = "VeryTightSCF PModel NoFrozenCore"; 
+  end

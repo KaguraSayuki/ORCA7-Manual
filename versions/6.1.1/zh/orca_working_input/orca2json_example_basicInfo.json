@@ -1,0 +1,39 @@
+{
+  "Molecule": {
+    "Atoms": [
+      {
+        "Coords": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ElementLabel": "H",
+        "ElementNumber": 1,
+        "Idx": 0,
+        "NuclearCharge": 1.0
+      },
+      {
+        "Coords": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "ElementLabel": "H",
+        "ElementNumber": 1,
+        "Idx": 1,
+        "NuclearCharge": 1.0
+      }
+    ],
+    "BaseName": "test",
+    "Charge": 0,
+    "CoordinateUnits": "Angs",
+    "HFTyp": "RHF",
+    "Multiplicity": 1,
+    "PointGroup": "C1"
+  },
+  "ORCA Header": {
+    "Date": "2024-06-03 00:06:37 +0200",
+    "Git": "548015a5a0",
+    "Version": "                         Program Version 6.0  -  CURRENT   -\n"
+  }
+}

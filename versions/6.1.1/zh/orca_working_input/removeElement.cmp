@@ -1,0 +1,9 @@
+Variable filename  = "newGeom";
+
+New_Step
+  !BP86
+Step_End
+
+New_Geom = ( Remove_element, 8, filename, 1);
+
+end

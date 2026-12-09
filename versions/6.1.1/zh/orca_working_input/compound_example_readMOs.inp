@@ -1,0 +1,15 @@
+# ----------------------------------------------------
+# This is an example script for ReadMOs
+# -----------------------------------------------------
+%Compound
+  Variable step = 1;
+  New_Step
+    !BP86
+    *xyzfile 0 1 h2o.xyz
+  Step_End
+
+  ReadMOs(step);
+  New_Step
+    !BP86
+  Step_End
+End

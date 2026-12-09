@@ -1,0 +1,25 @@
+!x2c x2c-TZVPall AUTOAUX
+%maxcore 4000
+%casscf
+  # run the AILFT with the minimal active space
+  actorbs dorbs
+  # definition of the active space, multiplicity and number of roots
+  nel 3
+  norb 5
+  mult 4,2
+  nroots 10,40
+  trafostep RI
+  # optional properties such as SOC splitting and g-matrix
+  rel
+    dosoc false
+    gtensor false
+  end
+end
+# geometry block
+*xyz 2 4
+  V 0.0 0.0 0.0
+*
+# enable picture change
+%rel
+  picturechange true
+end

@@ -1,0 +1,16 @@
+! ano-pVDZ VeryTightSCF NoPop Conv MRCI+Q
+
+%casscf nel     5
+        norb    5
+        nroots  5,1
+        mult    2,4
+        shiftup 2
+        end
+
+%paras R = 0.8,2.5,25
+       end
+
+* xyz 0 2
+C  0 0 0
+H  0 0 {R}
+*

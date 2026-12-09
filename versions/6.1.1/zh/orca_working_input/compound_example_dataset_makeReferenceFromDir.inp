@@ -1,0 +1,19 @@
+%Compound
+  # ------------------------------------
+  #   This is a compound script that will 
+  #   check dataset.MakeReferenceFromDir 
+  #   function
+  #   NOTE: The script assumes that some
+  #         xyz files rest in the current
+  #         directory
+  # ------------------------------------
+
+  # First some definitions
+  Variable name = "mySet";
+  Variable numOfMolecules = 0;
+  dataset mySet;
+  Variable myDir="./";
+  mySet.MakeReferenceFromDir(myDir);
+  mySet.ReadReferenceFile();
+  mySet.Print();
+End

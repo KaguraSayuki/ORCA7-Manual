@@ -1,0 +1,16 @@
+! UKS B3LYP SV(P) TightSCF Opt SlowConv
+%geom scan B 4 0 = 2.0, 1.0, 15 end end
+* int 0 2
+# First atom - reference atoms 1,1,1 mean Cartesian coordinates
+  C      1   1   1    -0.865590    1.240463   -2.026957
+
+# Next atoms - reference atoms 0,0,0 mean Cartesian coordinates
+  H      0   0   0    -1.141534    2.296757   -1.931942
+  H      0   0   0    -1.135059    0.703085   -2.943344
+  H      0   0   0    -0.607842    0.670110   -1.127819
+
+# Actual internal coordinates
+  H      1   2   3     1.999962   100.445    96.050
+  O      5   1   2     0.984205   164.404    27.073
+  H      6   5   1     0.972562   103.807    10.843
+*

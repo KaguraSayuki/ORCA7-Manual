@@ -1,0 +1,29 @@
+!x2c x2c-TZVPall AUTOAUX moread
+%moinp "V2p_3s3p.gbw" # converged casscf orbitals with the extended active space
+%maxcore 4000
+%casscf
+  # run the esAILFT
+  actorbs lmorbs
+  ailft
+   AILFT_SkipOrbOpt true
+   NOrbInternal 4 # no of orbitals in the extended space to be labelled as internal
+   NOrbExternal 0 # no of orbitals in the extended space to be labelled as external  
+   MinElectrons 3 # no of electrons in the active space after external + internal are cut
+  end  
+  # definition of the active space, multiplicity and number of roots
+  norb 9
+  nel 11
+  mult 4,2
+  nroots 10,40
+  trafostep RI
+  rel
+    dosoc false
+    gtensor false
+  end
+end
+*xyz 2 4
+  V 0.0 0.0 0.0
+*
+%rel
+  picturechange true
+end

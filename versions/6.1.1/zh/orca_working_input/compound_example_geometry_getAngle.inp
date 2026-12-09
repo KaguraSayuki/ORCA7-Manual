@@ -1,0 +1,24 @@
+# ------------------------------------
+# This is to test Geometry function
+#           GetAngle  
+# ------------------------------------
+%Compound
+  Variable dist;
+  Geometry myGeom;
+  New_Step
+    !BP86
+    *xyz 0 1
+       O  0.00000000  0.00000000   0.39393904
+       H -0.75503878  0.00000000  -0.19696952
+       H  0.75503878  0.00000000  -0.19696952
+    *
+  Step_End
+  myGeom.Read();  #Reads teh geometry of the previous step
+  print( " -------------------------------------------------------\n");
+  print( "  Compound Geometry functions test (GetAngle) \n");
+  print( "  It should print 103.9051 Degrees\n");
+  print( " -------------------------------------------------------\n");
+  print( " The angle between atom %d, atom %d and atom %d  is: %.4lf Degreess\n", 
+           1, 0, 2, myGeom.GetAngle(1,0,2));
+
+End

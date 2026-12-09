@@ -1,0 +1,10 @@
+#
+# Example of a broken symmetry calculation
+#
+! B3LYP DEF2-SVP TightSCF
+%scf BrokenSym 1,1
+     end
+* xyz 0 3
+  Li  0  0  0
+  Li  0  0  4
+*

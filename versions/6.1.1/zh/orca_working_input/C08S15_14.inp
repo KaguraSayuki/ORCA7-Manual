@@ -1,0 +1,45 @@
+!B3LYP DEF2-TZVP(-F) TIGHTSCF CPCM(ETHANOL) ESD(PHOSP) RI-SOMF(1X)
+%TDDFT
+  NROOTS  20
+  DOSOC   TRUE
+  TDA     FALSE
+  IROOT   1
+END
+%ESD    GSHESSIAN       "BIA.hess"
+        TSHESSIAN       "BIA_T1.hess"
+        DOHT            TRUE
+        DELE            17260
+END
+* XYZFILE 0 1 BIA.xyz
+
+$NEW_JOB
+
+!B3LYP DEF2-TZVP(-F) TIGHTSCF CPCM(ETHANOL) ESD(PHOSP) RI-SOMF(1X)
+%TDDFT
+  NROOTS  20
+  DOSOC   TRUE
+  TDA     FALSE
+  IROOT   2
+END
+%ESD    GSHESSIAN       "BIA.hess"
+        TSHESSIAN       "BIA_T1.hess"
+        DOHT            TRUE
+        DELE            17260
+END
+* XYZFILE 0 1 BIA.xyz
+
+$NEW_JOB
+
+!B3LYP DEF2-TZVP(-F) TIGHTSCF CPCM(ETHANOL) ESD(PHOSP) RI-SOMF(1X)
+%TDDFT
+  NROOTS  20
+  DOSOC   TRUE
+  TDA     FALSE
+  IROOT   3
+END
+%ESD    GSHESSIAN       "BIA.hess"
+        TSHESSIAN       "BIA_T1.hess"
+        DOHT            TRUE
+        DELE            17260
+END
+* XYZFILE 0 1 BIA.xyz

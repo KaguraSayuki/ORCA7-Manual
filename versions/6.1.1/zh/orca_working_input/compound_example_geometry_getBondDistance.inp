@@ -1,0 +1,23 @@
+# ------------------------------------
+# This is to test Geometry function
+#    GetBondDistance
+# ------------------------------------
+%Compound
+  Variable dist;
+  Geometry myGeom;
+  New_Step
+    !BP86
+    *xyz 0 1
+      H 0.0 0.0 0.0
+      H 0.0 0.0 0.8
+    * 
+  Step_End
+  myGeom.Read();  #Reads teh geometry of the previous step
+  print( " -------------------------------------------------------\n");
+  print( "  Compound Geometry functions test (GetBondDistance) \n");
+  print( "  It should print 1.5118\n");
+  print( " -------------------------------------------------------\n");
+  print( " The distance between atom %d and atom %d  is: %.4lf Bohr\n", 
+           0, 1, myGeom.GetBondDistance(0,1));
+
+End

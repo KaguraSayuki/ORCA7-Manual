@@ -1,0 +1,37 @@
+{
+  "Calculation_Status": {
+      "Status": "NORMAL TERMINATION",
+      "progName": "LeanSCF",
+      "version": "6.0.x"
+  },
+  "Geometries": [
+    {
+      "Geometry": {
+        "Coordinates": {
+            "Cartesians": [
+                [
+                    "H",
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    "H",
+                    0.0,
+                    0.0,
+                    1.511780907137
+                ]
+            ],
+            "Type": "Cartesians",
+            "Units": "a.u."
+        },
+        "NAtoms": 2,
+        "NCorelessECP": 0,
+        "NGhostAtoms": 0
+      },
+      "SCF_Energy": {
+        "totalEnergy": -1.1271129220233282
+      }
+    }
+  ]
+}

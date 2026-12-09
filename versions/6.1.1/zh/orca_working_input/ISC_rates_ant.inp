@@ -1,0 +1,35 @@
+!B3LYP DEF2-TZVP(-F) TIGHTSCF ESD(ISC)
+%TDDFT  NROOTS  5
+        SROOT   1
+        TROOT   1
+        TROOTSSL 0
+        DOSOC   TRUE
+END
+%ESD    ISCISHESS       "ANT_S1.hess"
+        ISCFSHESS       "ANT_T1.hess"
+        USEJ            TRUE
+        DOHT            TRUE
+        TEMP            77
+        DELE            11548
+END
+* XYZFILE 0 1 ANT_T1.xyz
+
+$NEW_JOB
+
+!B3LYP DEF2-TZVP(-F) TIGHTSCF ESD(ISC)
+%TDDFT  NROOTS  5
+        SROOT   1
+        TROOT   1
+        TROOTSSL -1
+        DOSOC   TRUE
+END
+%ESD    ISCISHESS       "ANT_S1.hess"
+        ISCFSHESS       "ANT_T1.hess"
+        USEJ            TRUE
+        DOHT            TRUE
+        TEMP            77
+        DELE            11548
+END
+* XYZFILE 0 1 ANT_T1.xyz
+
+...

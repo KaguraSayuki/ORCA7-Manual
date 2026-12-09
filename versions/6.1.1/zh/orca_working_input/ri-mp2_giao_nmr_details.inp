@@ -1,0 +1,20 @@
+! RIJK RI-MP2 def2-SVP def2/JK def2-SVP/C TightSCF NMR NoFrozenCore
+%mp2 
+  Density         relaxed # required
+  UsePertCanOrbs  true    # Whether to use perturbed canonical orbitals for
+                          # the internal block of the perturbed Fock matrix
+  PertCan_EThresh 1e-6    # Energy threshold for special treatment of 
+                          # degenerate orbital pairs
+  PertCan_UThresh 10      # Coefficient threshold for special treatment of
+                          # strongly interacting orbital pairs
+  FCut            1e-5    # Threshold for internal perturbed Fock elements
+  RespStoreT      true    # Whether to precalculate and store all necessary
+                          # unperturbed amplitudes on disk
+  RespDijConv     false   # Whether to store intermediates required for the
+                          # internal block of the response density on disk
+end
+* int 0 1
+O 0 0 0 0      0      0
+H 1 0 0 1.1056 0      0
+H 1 2 0 1.1056 109.62 0
+*

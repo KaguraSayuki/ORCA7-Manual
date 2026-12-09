@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'zh/**'
+      - 'versions/6.1.1/**'
       - 'faccts-7.0/_images/**'
       - 'faccts-7.0/images/**'
       - 'tex/conf.py'
@@ -41,6 +42,7 @@ jobs:
             tex/requirements-html.txt
       - run: python -m pip install -r tex/requirements-html.txt
       - run: python -m sphinx -b html -t html_only -c tex -d build/doctrees zh build/html
+      - run: python -m sphinx -W -b html -t html_only -c versions/6.1.1/conf -d build/doctrees-6.1.1 versions/6.1.1/zh build/html/6.1.1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/html

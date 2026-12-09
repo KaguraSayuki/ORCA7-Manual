@@ -1,0 +1,7 @@
+! PBE pcJ-3 autoaux tightscf  
+
+*xyzfile 0 1 ethylcrotonate.xyz
+
+%eprnmr
+ Nuclei = all H {ssall}
+end

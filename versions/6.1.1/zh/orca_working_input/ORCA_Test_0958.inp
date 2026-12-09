@@ -1,0 +1,29 @@
+# --------------------------------------------
+# This script checks the options for the 
+#             '&' symbol
+# --------------------------------------------
+%Compound 
+
+  Variable method   = "BP86";              #string variable'
+  Variable basis    = "def2-TZVP def2/J";
+  Variable name     = "base";
+  Variable number   = 0;                   #integer variable
+  Variable distance = 0.8;                 #double variable
+  New_step
+    ! &{method} &{basis} TightSCF
+    %base "&{name}_&{number}"              #combination of variables
+    *xyz 0 1
+      H 0.0 0.0 0.0
+      H 0.0 0.0 &{distance} 
+    *
+  Step_End
+  # ------------------------------------------
+  # Add some printing
+  # ------------------------------------------
+  print("SUMMARY OF VARIABLES\n");
+  print("Method:   %s\n",    method);
+  print("Basis:    %s\n",    basis);
+  print("Name:     %s\n",    name);
+  print("Number:   %d\n",    number);
+  print("Distance: %.2lf\n", distance);
+End

@@ -1,0 +1,18 @@
+!TZVPP  Bohrs TightSCF #TightSCF for more accurate integrals
+%casscf nel  9
+        norb 8
+        nroots 9
+        mult   2
+        switchstep NR
+        etol 1e-7 #reset energy convergence
+        rel
+            dosoc true   #spin-orbit coupling (and ZFS)
+            gtensor true
+            amatrix true
+            amatrixnuc 0,1
+        end
+        end
+* xyz 1 2
+ C 0 0  0.0
+ O 0 0  2.3504
+*

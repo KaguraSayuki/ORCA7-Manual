@@ -1,0 +1,10 @@
+Variable filename  = "newGeom";
+Variable atomIndex = 0;
+
+New_Step
+  !BP86
+Step_End
+
+New_Geom = ( Remove_atom, atomIndex, filename, 1);
+
+end

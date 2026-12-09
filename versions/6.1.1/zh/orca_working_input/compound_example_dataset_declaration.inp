@@ -1,0 +1,7 @@
+# ----------------------------------------------------
+# This is an example script for dataset definition
+# -----------------------------------------------------
+%Compound
+  dataset mySet;
+  mySet.Print();
+End

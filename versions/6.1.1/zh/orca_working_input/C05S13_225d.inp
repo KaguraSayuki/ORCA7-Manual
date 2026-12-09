@@ -1,0 +1,36 @@
+! B3LYP EPR-II
+
+* xyz 0 1 
+C     -1.226922    0.247095   -0.000000
+C     -0.013548   -0.546773    0.000000
+H     -2.092804   -0.413336    0.000000
+H     -1.249625    0.875419   -0.889165
+H     -1.249625    0.875419    0.889165
+O      1.099618    0.302262   -0.000000
+H      0.009152   -1.175097    0.889165
+H      0.009152   -1.175097   -0.889165
+H      1.892077   -0.216216    0.000000
+* 
+
+%eprnmr 
+  nuclei = all C { ssall, ist = 13 };
+  nuclei = all H { ssall, ist = 1  }; 
+  nuclei = all O { ssall, ist = 17 }; 
+  PrintReducedCoupling true
+  SpinSpinRThresh 3.0 # Angstrom
+  SpinSpinElemPairs {C C} {O *} # "*" means any element
+  SpinSpinAtomPairs {8 *}       # indices start from 0
+
+  # Final selection:
+  # C 0 - C 1 
+  # C 0 - O 5 
+  # C 1 - O 5 
+  # C 1 - H 8 
+  # H 3 - O 5 
+  # H 4 - O 5 
+  # O 5 - H 6 
+  # O 5 - H 7 
+  # O 5 - H 8 
+  # H 6 - H 8 
+  # H 7 - H 8 
+end 

@@ -1,0 +1,23 @@
+#
+# Run a CASSCF calculation for the ground state of H2CO
+#
+! SVP def2-SVP/C SmallPrint
+! moread
+# reading mp2 natural orbitals
+%moinp "Test-CASSCF-MP2-H2CO.mp2nat" 
+
+%casscf 
+        # define CAS(10,8)
+        nel        10
+        norb        8
+        # singlet ground state
+   	    mult        1
+        nroots      1
+end
+
+* int 0 1
+    C  0 0 0 0.00   0.0    0.00
+    O  1 0 0 1.20   0.0    0.00
+    H  1 2 0 1.10 120.0    0.00
+    H  1 2 3 1.10 120.0  180.00
+*

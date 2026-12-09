@@ -1,0 +1,30 @@
+# ----------------------------------------------------
+# This is an example script for readProperty
+# -----------------------------------------------------
+%Compound
+  Variable enDirect=0.0;
+  Variable enFilename=0.0;
+  Variable myProperty="DFT_Total_en";
+  Variable basename="compound_example_properertFile_readProperty";
+  Variable newBasename ="newFilename";
+  Variable res = -1;
+  NewStep
+    !BP86
+    *xyz 0 1
+      H 0.0 0.0 0.0
+      H 0.0 0.0 0.8
+    *
+  StepEnd
+  NewStep
+    !B3LYP
+  StepEnd
+  # First read the energy directly
+  res = enDirect.ReadProperty(propertyName=myProperty, stepID=2);
+  print("res : %d\n", res);
+  # Now read the same energy through filename
+  SysCmd("cp %s_Compound_2.property.txt %s.property.txt", basename, newBasename);
+  enFilename.ReadProperty(propertyName=myProperty, filename=newBasename);
+  print(" Energy direct    : %.9lf\n", enDirect);
+  print(" Energy from file : %.9lf\n", enFilename);
+  print("Difference between 2 energies : %.12lf\n", enDirect-enFilename);
+End

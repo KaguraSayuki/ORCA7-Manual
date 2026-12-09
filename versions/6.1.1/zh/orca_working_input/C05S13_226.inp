@@ -1,0 +1,8 @@
+! PBE0 def2-MSVP TightSCF
+* int 0 2
+   C  0  0  0  0     0  0
+   N  1  0  0  1.170 0  0
+*
+%eprnmr  Nuclei = all C { aiso, adip }
+         Nuclei = 2 { aiso, adip, fgrad }
+         end

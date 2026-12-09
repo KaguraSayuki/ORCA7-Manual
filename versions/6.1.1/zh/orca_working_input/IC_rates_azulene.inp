@@ -1,0 +1,19 @@
+# S1-S0 IC rate of azulene
+! B3LYP D3 def2-SVP ESD(IC) CPCM(methanol)
+
+%tddft
+tda false # Full TDDFT is recommended over TDA
+nroots 3
+iroot 1 # Change to 2 for S2-S0 IC rate, etc.
+nacme true # Calculate the NACME between the iroot-th root with the ground state
+etf true # Use electron translation factor (recommended)
+end
+
+%esd
+gshessian "azulene_S0.hess" # Ground state Hessian (B3LYP-D3/def2-SVP)
+eshessian "azulene_S1.hess" # Excited state Hessian (TD-B3LYP-D3/def2-SVP)
+usej true # Use Duschinsky rotation (recommended)
+end
+
+# Ground state geometry (B3LYP-D3/def2-SVP)
+* xyzfile 0 1 azulene_S0.xyz

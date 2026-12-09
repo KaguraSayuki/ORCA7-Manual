@@ -1,0 +1,9 @@
+! PBE def2-TZVP NMR
+%nbo
+  NBOKeyList = "$NBO NCS=0.01,I,U,XYZ $END"
+end
+* xyz 0 1
+  H     0.00     0.00     0.00
+  C     1.06     0.00     0.00
+  N     2.23     0.00     0.00
+*

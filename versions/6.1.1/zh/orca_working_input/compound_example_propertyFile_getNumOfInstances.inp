@@ -1,0 +1,23 @@
+# ----------------------------------------------------
+# This is an example script for readNumOfInstances
+# -----------------------------------------------------
+%Compound
+  Variable res = 0;
+  Variable myProperty="MP2_DIPOLE_TOTAL";
+  Variable myBaseProperty="DIPOLE_MOMENT_TOTAL";
+  New_Step
+    !MP2
+    #%mp2
+    #  density relaxed
+    #end
+    *xyz 0 1
+      H 0.0 0.0 0.0
+      H 0.0 0.0 0.8
+    *
+  Step_End
+  # First read the MP2 dipole moment
+  res = GetNumOfInstances(propertyName=myProperty);
+  print("Num of MP2 dipole moments   : %d\n", res);
+  res = GetNumOfInstances(propertyName=myBaseProperty, Property_Base=true);
+  print("Num of total dipole moments : %d\n", res);
+End

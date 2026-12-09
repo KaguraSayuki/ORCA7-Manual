@@ -1,0 +1,20 @@
+# ------------------------------------
+# This is to test Geometry function
+#         DisplaceAtom
+# ------------------------------------
+%Compound
+  Variable dist=0.1;
+  Geometry myGeom;
+  NewStep
+    !BP86
+    *xyz 0 1
+       O  0.000  0.000   0.394
+       H -0.755  0.000  -0.197
+       H  0.755  0.000  -0.197
+    *
+  StepEnd
+  myGeom.Read();
+  myGeom.DisplaceAtom(0, 0.0, 0.0, -dist);  #Move the z coordinate of Oxygen
+  myGeom.WriteXYZFile(filename="displaced.xyz");
+
+End

@@ -1,0 +1,13 @@
+# -----------------------------------------------------
+# This is a script to check Compound 'continue' command
+# ----------------------------------------------------
+%Compound
+print(" Test for 'continue'\n");
+print(" It should print 0, 1, 2 and 4\n");
+for i from 0 to 4 Do
+  if ( i=3) then
+    continue;
+  endIf
+  print("index: %d\n", i);
+EndFor
+End

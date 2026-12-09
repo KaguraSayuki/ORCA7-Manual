@@ -1,0 +1,27 @@
+# -----------------------------------------------
+# This is to test timer functions.  
+# --------------------------------
+timer tm;
+Variable x = 0.0;
+tm.start();
+for index from 0 to 100000 Do
+  x = x + 0.1;
+EndFor
+tm.stop();
+x = tm.Total();
+print( "------------------------------\n");
+print( "   Compound - Timer Results   \n");
+print( "------------------------------\n");
+print( " First total time:   %.2lf\n", x); 
+
+x = tm.total();
+tm.Reset();
+tm.Start();
+for index from 0 to 200000 Do
+  x = x + 0.1;
+EndFor
+tm.Stop();
+x = tm.total();
+
+print( " Second total time:   %.2lf\n", x); 
+End

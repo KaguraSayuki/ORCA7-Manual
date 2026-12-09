@@ -1,0 +1,43 @@
+# -------------------------------------------------------------
+# This is to check all available print defintions 
+# -------------------------------------------------------------
+Variable x1    = 2.0;                        
+Variable x2    = {10.0, 20.0, 30.0, 40.0};
+Variable x3    = {10,   20,   30,   40};
+Variable x4    = {"ten", "twenty", "thirty", "fourty"};
+Variable x5 = "test";
+Variable index = 2;
+
+print( " --------------------------------------------- \n");
+print( " ------ SUMMARY OF PRINT DEFINITIONS --------- \n");
+print( " --------------------------------------------- \n");
+# ---------- No variables ------------
+print( " No variables: \n" );
+# ------------- Doubles --------------
+print( " -------- Doubles --------------\n");
+print( " constant double ( no format)             : %lf\n", 3.5);
+print( " constant double (defined width)          : %16lf\n",3.5);
+print( " constant double (defined width/accuracy) : %16.8lf\n", 3.5);
+print( " variable double (x1)                     : %lf\n", x1);
+print( " function double 2*x1*x1                  : %lf\n", 2*x1*x1);
+print( " array element double                     : %lf\n", x2[2]);
+print( " array element double with var index      : %lf\n", x2[index]);
+#print( " array element double with function index : %lf\n", x2[index + 1];
+# ------------ Integers --------------
+print( " -------- Integers --------------\n");
+print( " constant integer ( no format)            : %d\n", 3);
+print( " constant integeer (defined width)        : %8d\n",3);
+print( " variable integer (index)                 : %d\n", index);
+print( " function integer 2*index*index           : %d\n", 2*index*index);
+print( " array element                            : %d\n", x3[2]);
+print( " array element intteger with var index    : %lf\n",x3[index]);
+# ------------  Strings --------------
+print( " -------- Strings --------------\n");
+print( " constant string ( no format)             : %s\n", "test");
+print( " constant string (defined width)          : %8s\n","test");
+print( " variable string                          : %s\n", x5);
+print( " array element                            : %s\n", x4[2]);
+print( " array element intteger with var index    : %s\n",x4[index]);
+print(" ----------------------------------------------\n");
+print(" ----------------------------------------------\n"); 
+End

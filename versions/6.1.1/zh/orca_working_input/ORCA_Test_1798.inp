@@ -1,0 +1,24 @@
+%Compound 
+
+# -------------------------------------------------------------
+#      This is to check all available open and close 
+#                file options 
+# -------------------------------------------------------------
+Variable myFilename    = "myFile.txt";
+Variable file;
+
+# ---------------------------
+# First open for writing
+# ---------------------------
+file = openFile(myFilename, "w");
+write2File(file, "This is the first time we write.\n");
+closeFile(file);
+
+# ---------------------------
+# Re-open to append
+# ---------------------------
+file = openFile(myFilename, "a");
+write2File(file, "This is the second time we write.\n");
+closeFile(file);
+
+End

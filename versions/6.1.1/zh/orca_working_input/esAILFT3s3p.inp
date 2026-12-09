@@ -1,0 +1,18 @@
+!x2c x2c-TZVPall AUTOAUX moread
+%moinp "V2p_min.gbw" # contains the converged orbitals with the minimal active space
+%maxcore 4000
+%casscf
+  # definition of the extended active space
+  norb 9
+  nel 11
+  mult 4,2
+  nroots 10,40
+  trafostep RI
+end
+*xyz 2 4
+  V 0.0 0.0 0.0
+*
+# enable picture change
+%rel
+  picturechange true
+end

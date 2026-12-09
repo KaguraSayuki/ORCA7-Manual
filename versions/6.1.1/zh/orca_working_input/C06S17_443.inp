@@ -1,0 +1,24 @@
+! BP86 def2-SV(P) def2/J TightSCF MTR 
+
+%tddft            
+  NRoots 3        
+  triplets false  
+ end              
+
+%mtr
+   HessName "ethene.hess"
+   modetype normal
+   MList 9,13
+   RSteps   4,5
+   LSteps   4,5
+   ddnc     1.0, 0.5
+end
+
+* xyz 0 1
+  C       0.000001     -0.000000     -0.671602
+  C       0.000000      0.000000      0.671602
+  H      -0.000000     -0.940772     -1.252732
+  H      -0.000000     -0.940772      1.252732
+  H      -0.000000      0.940772     -1.252732
+  H      -0.000000      0.940772      1.252732
+*

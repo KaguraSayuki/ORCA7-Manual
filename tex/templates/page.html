@@ -1,8 +1,12 @@
 {% extends "!page.html" %}
 
 {% block body %}
+  <nav class="manual-versions" aria-label="手册版本">
+    <span>当前版本 <strong>ORCA {{ release }}</strong></span>
+    <a href="{{ version_href }}">ORCA {{ other_version }}{% if version_fallback or pagename == 'index' %} 首页{% else %} 对应页面{% endif %}</a>
+  </nav>
   {{ super() }}
-  <a id="official-link" href="https://www.faccts.de/docs/orca/7.0/manual/{{ pagename|e }}.html"
+  <a id="official-link" href="https://www.faccts.de/docs/orca/{{ official_version }}/manual/{{ pagename|e }}.html"
      target="_blank" rel="noopener" title="在新标签页打开当前位置的官方英文原文">
     官方原文 <span aria-hidden="true">↗</span>
   </a>

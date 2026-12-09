@@ -1,0 +1,15 @@
+!CASSCF DKH-Def2-TZVPP ExtremeSCF DKH NoIter
+
+!MOREAD
+%moinp "CAS.gbw"
+
+%casscf
+  nel 8
+  norb 6
+  mult 5,3,1
+  nroots 15,90,55
+end
+
+* xyz 0 5
+  Fe 0.000000 0.000000 0.000000
+end

@@ -1,0 +1,15 @@
+! TZVPP TightSCF
+
+%casscf 
+        # defining CAS(2,4)
+        nel  2 
+        norb 4
+
+        # ground state singlet:
+        mult 1   # define the multiplicity.
+        nroots 1 # define the number of roots for the mult=1
+end
+
+* xyz 0 1
+Be 0 0 0
+*

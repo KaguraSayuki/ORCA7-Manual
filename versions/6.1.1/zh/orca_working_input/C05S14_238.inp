@@ -1,0 +1,15 @@
+# Optimization step in the Lennard-Jones and point charges field of the MM atoms
+! QMMMOpt
+
+# file containing the Lennard Jones coefficients for the Lennard-Jones interaction
+%LJCoefficients "temp.LJ"
+# file containing the point charges for the electrostatic interaction
+%pointcharges "temp.pc"
+
+%geom
+    # calculate the exact Hessian before the first optimization step
+    Calc_Hess true
+    # in case of a TS optimization the updated Hessian of the previous
+    # TS optimization run is read instead of calculating a new one
+    read_temp_Hess true
+ end

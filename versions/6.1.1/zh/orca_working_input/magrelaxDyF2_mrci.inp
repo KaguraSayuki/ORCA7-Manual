@@ -1,0 +1,25 @@
+%casscf 
+ nel 9
+ norb 7
+ trafostep RI
+ maxiter 400
+ mult 6
+ nroots 21
+ rel
+  dosoc true
+ end
+end
+
+%mrci
+ newblock 6 *
+  nroots 21
+  refs cas(9,7) end
+  excitations cis
+ end
+ soc
+  dosoc true
+  domagrelax true
+  projectHSOC true
+  projectedstates 16
+ end
+end

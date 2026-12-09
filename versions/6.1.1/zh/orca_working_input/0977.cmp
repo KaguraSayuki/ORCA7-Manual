@@ -1,0 +1,52 @@
+# ---------------------------------------
+# This is a script to check 'for' loops
+# ---------------------------------------
+
+# ---------------------------------
+# Some necessary initial definitions
+# ----------------------------------
+Variable x = {0.0, 1.0, 2.0, 3.0, 4.0};
+Variable f;
+Variable loopStart;
+Variable upLimit;
+
+# -----------------------------------
+# Case 1. 
+# Constant Start / Constant End
+# -----------------------------------
+print(" --------------  Case 1 --------------\n");
+print("     Constant Start / Constant End    \n");
+print("          f = index*x[index]          \n");
+print( "      for index from 0 to 4 Do     \n");
+print(" -------------------------------------\n");
+for index from 0 to 4 Do
+  f = index*x[index];
+  print("Index: %3d    x[index]:  %.2lf   f:   %.2lf\n", index, x[index], f); 
+EndFor
+
+loopStart = 0;
+upLimit   = 4;
+print(" --------------  Case 2 --------------\n");
+print("     Variable Start / Variable End    \n");
+print("          f = index*x[index]          \n");
+print( "   for index from loopStart to upLimit Do\n");
+print(" -------------------------------------\n");
+for index from loopStart to upLimit Do
+  f = index*x[index];
+  print("Index: %3d    x[index]:  %.2lf   f:   %.2lf\n", index, x[index], f); 
+EndFor
+
+
+loopStart  = 1;
+upLimit    = 3;
+print(" --------------  Case 3 --------------    \n");
+print("     function Start / function End        \n");
+print("          f = index*x[index]              \n");
+print( "   for index from start-1 to upLimit+1 Do\n");
+print(" -------------------------------------    \n");
+for index from loopStart-1 to upLimit+1 Do
+  f = index*x[index];
+  print("Index: %3d    x[index]:  %.2lf   f:   %.2lf\n", index, x[index], f);
+EndFor
+
+End

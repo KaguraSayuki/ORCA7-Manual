@@ -1,0 +1,18 @@
+!def2-tzvp nevpt2 nofrozencore
+
+%casscf
+  nel 2
+  norb 2 #Li(2s), F(2pz)
+  mult 1
+  nroots 2
+end
+
+# unrelaxed scan r=3 to r=7
+%paras
+r = 3,7,200
+end
+
+*xyz 0 1
+Li 0 0 0
+F 0 0 {r}
+*

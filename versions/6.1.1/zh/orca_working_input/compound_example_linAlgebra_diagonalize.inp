@@ -1,0 +1,22 @@
+# ----------------------------------------------------
+# This is an example script for diagonalization
+# -----------------------------------------------------
+%Compound
+  Variable Dim=3;
+  Variable A[Dim][Dim];
+  Variable eigenVal;
+  Variable eigenVec;
+  for i from 0 to Dim-1 Do
+    for j from 0 to Dim-1 Do
+      if (i<=j) then
+        A[i][j] = i+j+1;
+      else
+        A[i][j] =  A[j][i];
+      EndIf
+    EndFor
+  EndFor
+  A.Diagonalize(eigenVal, eigenVec);
+  A.PrintMatrix(); 
+  eigenVal.PrintMatrix();
+  eigenVec.PrintMatrix();
+End

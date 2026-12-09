@@ -1,0 +1,20 @@
+# ----------------------------------------------------
+# This is an example script for matrix addition
+# -----------------------------------------------------
+%Compound
+  Variable Dim=3;
+  Variable A[Dim][Dim];
+  Variable B[Dim][Dim];
+  Variable C;
+  Variable res=-1;
+  for i from 0 to Dim-1 Do
+    for j from 0 to Dim-1 Do
+      A[i][j] = 1.0;
+      B[i][j] = 2.0;
+    EndFor
+  EndFor
+  A.PrintMatrix();
+  B.PrintMatrix();
+  C = Mat_p_Mat(2.0, A, 3.0, B);
+  C.PrintMatrix();
+End

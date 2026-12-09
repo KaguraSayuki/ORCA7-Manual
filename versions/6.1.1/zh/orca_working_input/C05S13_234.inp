@@ -1,0 +1,18 @@
+#
+# Example of a broken symmetry calculation using the "FlipSpin" feature
+#
+! B3LYP DEF2-SVP TightSCF
+%scf 
+     FlipSpin 1
+       # Flip spin is a vector and you can give a list of atoms
+       # on which you want to have the spin flipped. For example
+       #  FlipSpin 17,38,56  
+       # REMEMBER: counting starts at atom 0!
+     FinalMs  0
+       # The desired Ms value of the broken symmetry determinant.
+       # This value MUST be given since the program cannot determine it by itself.
+     end
+* xyz 0 3
+  Li  0  0  0
+  Li  0  0  4
+*

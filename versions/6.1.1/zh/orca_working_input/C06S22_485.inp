@@ -1,0 +1,13 @@
+!CASSCF DKH-Def2-TZVPP VeryTightSCF DKH
+
+%casscf
+  nel 8
+  norb 6
+  mult 5
+  nroots 12
+  weights[0] = 0.7, 0.7, 0.7, 0.7, 0.7, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5
+end
+
+* xyz 0 5
+  Fe 0.000000 0.000000 0.000000
+end

@@ -1,0 +1,25 @@
+! RI-MP2 NMR TightSCF RIJK pcSseg-1 cc-pwCVDZ/C def2/JK
+%base "H2CO_NMR_PM"
+%loc
+  LocMet PM    # Pipek-Mezey localization
+  Occ    true  # localize both occupied
+  Virt   true  # and virtual orbitals (better use AHFB for these!)
+  T_core -1e5  # including the core
+end
+%eprnmr
+  PrintLevel 3 # print orbital pair contributions (lots of output!)
+  LocOrbGBW "H2CO_NMR_PM.loc" # use these orbitals
+end
+!xyzfile       # store the coordinates
+*gzmt 0 1
+  O 
+  C 1 1.2078
+  H 2 1.1161 1 121.74
+  H 2 1.1161 1 121.74 3 180
+*
+# read the localized orbitals and print them in the output
+# for easy visualization with Avogadro
+$new_job
+! HF pcSseg-1 NoRI MORead NoIter PrintBasis PrintMOs
+%moinp "H2CO_NMR_PM.loc"
+*xyzfile 0 1 H2CO_NMR_PM.xyz

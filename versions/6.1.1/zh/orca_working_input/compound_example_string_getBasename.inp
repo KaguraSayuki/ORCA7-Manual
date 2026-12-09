@@ -1,0 +1,20 @@
+# ------------------------------------------------------
+# This is an example script for string related functions:
+#    - GetBasename
+#    - GetSuffix
+#    - GetChar
+# ------------------------------------------------------
+%Compound
+  Variable original = "lala.xyz";
+  Variable basename, suffix;
+  Variable constructed = "";
+  basename = original.GetBasename();
+  suffix   = original.GetSuffix();
+  for i from 0 to original.stringlength()-1 Do
+    write2String(constructed,"%s%s", constructed, original.GetChar(i));
+  endfor
+  print("Original    : %s\n", original);
+  print("Basename    : %s\n", basename);
+  print("Sufix       : %s\n", suffix);
+  print("Constructed : %s\n", constructed);
+End

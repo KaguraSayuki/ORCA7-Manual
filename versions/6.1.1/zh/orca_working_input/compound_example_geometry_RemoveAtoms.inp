@@ -1,0 +1,22 @@
+# ----------------------------------------------------
+# This is a script to check the RemoveAtoms function
+# -----------------------------------------------------
+*xyz 0 1
+  O      -1.69296787   -0.05579265    0.00556629
+  H      -2.01296504    0.84704339   -0.01586469
+  H      -0.73325076    0.04238910    0.00084302
+*
+
+%Compound
+  Geometry myGeom;
+  Variable numOfAtoms;
+  New_Step
+    !BP86
+  Step_End
+  myGeom.Read();
+  numOfAtoms = myGeom.GetNumOfAtoms();
+  print("Number of atoms before: %d (It should print 3)\n", numOfAtoms);
+  myGeom.RemoveAtoms(0);  #Remove the first atom
+  numOfAtoms = myGeom.GetNumOfAtoms();
+  print("Number of atoms after : %d (It should print 2)\n", numOfAtoms);
+End

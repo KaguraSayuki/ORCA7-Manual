@@ -1,0 +1,20 @@
+*xyz 0 1
+  O      -1.69296787   -0.05579265    0.00556629
+  H      -2.01296504    0.84704339   -0.01586469
+  H      -0.73325076    0.04238910    0.00084302
+*
+
+%Compound
+  Geometry myGeom;
+  Variable atomicNumbers;
+
+  New_Step
+    !BP86
+  Step_End
+  myGeom.Read();
+  atomicNumbers = myGeom.GetAtomicNumbers();
+  print("\nCompound \n");
+  for i from 0 to atomicNumbers.GetSize()-1 Do
+    print("Atom '%d': atomic number: %d\n", i, atomicNumbers[i]);
+  EndFor
+End

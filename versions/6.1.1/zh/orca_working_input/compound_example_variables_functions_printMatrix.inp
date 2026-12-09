@@ -1,0 +1,16 @@
+# ----------------------------------------------
+#  A script to check PrintMatrix
+# ----------------------------------------------
+%Compound
+  Variable Dim1 = 5;
+  Variable Dim2 = 16;
+  Variable x[Dim1][Dim2];
+  for i from 0 to Dim1-1 Do
+    for j from 0 to Dim2-1 Do
+      x[i][j] = i+j;
+    EndFor;
+  EndFor;
+
+  x.PrintMatrix();        # This should print with 4 columns
+  x.PrintMatrix(NCols=8); # This should print with 8 columns
+EndRun

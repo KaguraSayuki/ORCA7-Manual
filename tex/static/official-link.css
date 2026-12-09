@@ -26,3 +26,13 @@
 @media print {
   #official-link { display: none; }
 }
+
+.manual-versions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.manual-versions a { display: inline-flex; align-items: center; min-height: 44px; }
+.manual-versions a:focus-visible { outline: 2px solid currentColor; }
+ul.orca-reference { list-style: none; padding-inline-start: 0; }
+@media (max-width: 48rem) {
+  #official-link { inset-inline-end: .75rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  .main { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+}
+@media print { .manual-versions { display: none; } }
