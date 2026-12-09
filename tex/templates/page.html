@@ -1,0 +1,10 @@
+{% extends "!page.html" %}
+
+{% block body %}
+  {{ super() }}
+  <a id="official-link" href="https://www.faccts.de/docs/orca/7.0/manual/{{ pagename|e }}.html"
+     target="_blank" rel="noopener" title="在新标签页打开当前位置的官方英文原文">
+    官方原文 <span aria-hidden="true">↗</span>
+  </a>
+  <script type="application/json" id="official-fragments">{{ official_fragments|tojson }}</script>
+{% endblock %}

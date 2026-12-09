@@ -2,6 +2,8 @@
 
 [在线阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/) · [下载中文 PDF（1,752 页）](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/v7.0-zh.1/orca7-zh.pdf) · [浏览中文 MyST 源稿](zh/)
 
+网页版右下角的「官方原文 ↗」会随阅读位置更新。点击可在新标签页打开 FACCTs 英文手册的对应小节；在参考文献页则会打开对应条目。
+
 本仓库提供 ORCA 7.0 手册的非官方中文译本。Astra 根据 FACCTs 发布的 150 份英文 MyST 源文件翻译，排版参照 2026 年 12 月 8 日的 7.0 版英文 PDF（1,834 页）。中文版保留机构原名 Max-Planck-Institut für Kohlenforschung，沿用原版的章节、附录和文献编号。两版可按章节号、图表号和公式号对照。[FACCTs 官方手册](https://www.faccts.de/docs/orca/7.0/manual/)
 
 ## 本地预览网页版

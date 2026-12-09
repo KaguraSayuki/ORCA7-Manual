@@ -19,6 +19,10 @@ root_doc = 'index'
 html_theme = 'furo'
 html_title = 'ORCA 7.0 中文手册'
 html_search_language = 'zh'
+templates_path = ['templates']
+html_static_path = ['static']
+html_css_files = ['official-link.css']
+html_js_files = ['official-link.js']
 mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'
 mathjax3_config = {
     'tex': {'macros': {'xbar': [r'\bar{#1}', 1], 'bm': [r'\mathbf{#1}', 1]}},
@@ -196,7 +200,23 @@ def prepare_print_source(app, docname, source):
         )
 
 
+def add_official_links(app, pagename, templatename, context, doctree):
+    # FACCTs' published TOC uses English heading IDs. Section numbers stay
+    # shared even when editing a Chinese heading changes its generated ID.
+    if not hasattr(app, 'orca_official_sections'):
+        app.orca_official_sections = json.loads((HERE / 'official-sections.json').read_text())
+    published = app.orca_official_sections.get(pagename, {})
+    fragments = {key[1:]: value for key, value in published.items() if key.startswith('#')}
+    for anchor, number in app.env.toc_secnumbers.get(pagename, {}).items():
+        if anchor and number:
+            key = '.'.join(map(str, number))
+            if key in published:
+                fragments[anchor[1:]] = published[key]
+    context['official_fragments'] = fragments
+
+
 def setup(app):
+    app.connect('html-page-context', add_official_links)
     app.connect('source-read', prepare_print_source)
     app.add_post_transform(VectorFigureConverter)
     app.connect('build-finished', configure_latex_build)
