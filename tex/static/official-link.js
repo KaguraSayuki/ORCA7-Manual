@@ -12,7 +12,7 @@
   // Follow an explicit permalink even near the end of a short page, where
   // the browser cannot scroll the target all the way to the reading line.
   let permalink = null;
-  let permalinkY = 0;
+  let scrollStart = null;
   function followPermalink() {
     let id;
     try {
@@ -21,7 +21,7 @@
       id = "";
     }
     permalink = document.getElementById(id)?.closest(selector);
-    permalinkY = window.scrollY;
+    scrollStart = null;
     updateLink();
   }
 
@@ -38,7 +38,7 @@
   }
 
   function updateLink() {
-    if (Math.abs(window.scrollY - permalinkY) > 2) permalink = null;
+    if (scrollStart !== null && Math.abs(window.scrollY - scrollStart) > 2) permalink = null;
     let position = permalink || readingPosition();
     while (position && !Object.hasOwn(fragments, position.id)) {
       position = position.parentElement?.closest(selector);
@@ -57,6 +57,14 @@
     });
   }
 
+  // Image and font loading can shift the viewport during a fragment jump.
+  // Keep the explicit target until the reader initiates a scroll.
+  function trackReadingScroll() {
+    if (permalink && scrollStart === null) scrollStart = window.scrollY;
+  }
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, trackReadingScroll, {capture: true, passive: true});
+  }
   window.addEventListener("scroll", scheduleUpdate, {passive: true});
   window.addEventListener("resize", scheduleUpdate);
   window.addEventListener("hashchange", followPermalink);
