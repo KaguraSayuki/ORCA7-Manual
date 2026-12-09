@@ -1,0 +1,31 @@
+name: Build ORCA 6.1.1 PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'versions/6.1.1/zh/**'
+      - 'versions/6.1.1/conf/conf.py'
+      - 'versions/6.1.1/conf/orca611_latex.py'
+      - 'versions/6.1.1/conf/orca611_references.py'
+      - 'versions/6.1.1/conf/references.json'
+      - 'faccts-7.0/_images/**'
+      - 'faccts-7.0/images/**'
+      - 'tex/requirements-common.txt'
+      - 'tex/requirements.txt'
+      - 'tex/orca_latex.py'
+      - 'tex/build.py'
+      - 'tex/*.tex'
+      - 'tex/cover-graphic.pdf'
+      - '.github/workflows/pdf.yml'
+      - '.github/workflows/pdf-6.1.1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    uses: ./.github/workflows/pdf.yml
+    with:
+      version: '6.1.1'

@@ -3,7 +3,7 @@
 | 中文网页版 | 源稿 | 其他格式 |
 | --- | --- | --- |
 | [ORCA 7.0 阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/) | [7.0 MyST](zh/) | [中文 PDF，1,752 页](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/v7.0-zh.1/orca7-zh.pdf) |
-| [ORCA 6.1.1 阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/6.1.1/) | [6.1.1 MyST](versions/6.1.1/zh/) | 网页版 |
+| [ORCA 6.1.1 阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/6.1.1/) | [6.1.1 MyST](versions/6.1.1/zh/) | [中文 PDF，1,497 页](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/v6.1.1-zh.1/orca6.1.1-zh.pdf) |
 
 两版均为非官方中文译本，各自提供全文搜索。正文顶部显示当前版本，另一版本有对应页面时可直接跳转；独有章节提供另一版首页入口。手机和桌面均可用右下角的「官方原文 ↗」在新标签页打开 FACCTs 当前小节。点击正文引文可跳至本版书目条目，再点「官方原文 ↗」可打开英文版的同一条文献。[FACCTs 6.1 手册](https://www.faccts.de/docs/orca/6.1/manual/)
 
@@ -22,28 +22,31 @@ python -m sphinx -b html -t html_only -c versions/6.1.1/conf -d build/doctrees-6
 python -m http.server 8000 --directory build/html
 ```
 
-## 构建 7.0 中文 PDF
+## 构建中文 PDF
 
 在装有 Cairo 和 TeX Live 的环境中，从项目根目录运行以下命令。使用 Python 3.13 或更新版本，并确保 TeX 发行版提供 XeLaTeX、latexmk、upmendex、Fandol 和 GNU FreeFont。
 
 ```sh
 python -m pip install -r tex/requirements.txt
-python tex/build.py
+python tex/build.py --version 6.1.1
 ```
 
-生成的 PDF 和可编辑主文件分别位于 `build/latex/orca7-zh.pdf` 和 `build/latex/orca7-zh.tex`。若仅编辑已生成的 TeX，可在 `build/latex/` 中执行 `latexmk -xelatex orca7-zh.tex`。修订译文时请改动 `zh/` 下的源稿，以便网页版和 PDF 共用修改。
+6.1.1 的 PDF 和可编辑主文件分别为 `build/latex-6.1.1/orca6.1.1-zh.pdf` 和 `build/latex-6.1.1/orca6.1.1-zh.tex`。构建 7.0 时运行 `python tex/build.py`，产物位于 `build/latex/`，主文件名为 `orca7-zh.tex`。修订译文时，分别编辑 `versions/6.1.1/zh/` 或 `zh/` 下的 MyST 源稿。
 
 ## GitHub Actions 构建
 
-推送到 `main` 时，Actions 根据改动的文件选择工作流。两个工作流也可以在 Actions 页单独手动运行。
+Pages、7.0 PDF 和 6.1.1 PDF 可分别在 Actions 页手动运行。推送到 `main` 时，工作流按改动范围触发。
 
 | 改动 | 自动运行 |
 | --- | --- |
-| 网页模板、CSS、JavaScript、原文锚点、网页配置或网页依赖 | Publish GitHub Pages，构建 HTML 并部署网站 |
-| TeX 封面、印刷排版、PDF 构建脚本或 PDF 依赖 | Build Chinese PDF，用 XeLaTeX 编译并上传 `orca7-zh-pdf` 到此次运行的 Artifacts |
-| 6.1.1 中文源稿、示例、图片或版本配置 | Publish GitHub Pages，构建并部署两版网页 |
-| 7.0 中文正文、手册插图、共用 Sphinx 配置、共用依赖、参考文献或索引数据 | 两个工作流独立运行 |
-| 仅修改 README | 跳过两项构建 |
+| 网页模板、CSS、JavaScript、原文锚点或网页依赖 | Pages |
+| 单一版本的正文、参考文献或共用网页与印刷的版本配置 | Pages 和该版 PDF |
+| 6.1.1 专用印刷配置 | 6.1.1 PDF |
+| 共用 TeX 封面、印刷排版、PDF 构建脚本或 PDF 依赖 | 两版 PDF |
+| 共用的手册插图或 Sphinx 依赖 | Pages 和两版 PDF |
+| 仅修改 README | 跳过构建 |
+
+PDF 工作流用 XeLaTeX 编译，并将相应的 PDF 上传到该次运行的 Artifacts。
 
 ## 引文与插图
 

@@ -19,13 +19,23 @@ on:
       - 'tex/cover-graphic.pdf'
       - '.github/workflows/pdf.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: pdf-${{ github.ref }}
+  group: pdf-${{ inputs.version || '7.0' }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  MANUAL_VERSION: ${{ inputs.version || '7.0' }}
+  TEX_DIRECTORY: ${{ inputs.version == '6.1.1' && 'build/latex-6.1.1' || 'build/latex' }}
+  MANUAL_BASENAME: ${{ inputs.version == '6.1.1' && 'orca6.1.1-zh' || 'orca7-zh' }}
 
 jobs:
   pdf:
@@ -40,17 +50,17 @@ jobs:
             tex/requirements-common.txt
             tex/requirements.txt
       - run: python -m pip install -r tex/requirements.txt
-      - run: python tex/build.py --tex-only
+      - run: python tex/build.py --version "$MANUAL_VERSION" --tex-only
       - name: Compile the manual with XeLaTeX
         uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # 4.1.0
         with:
           texlive_version: '2026'
-          working_directory: build/latex
-          root_file: orca7-zh.tex
+          working_directory: ${{ env.TEX_DIRECTORY }}
+          root_file: ${{ env.MANUAL_BASENAME }}.tex
           latexmk_use_xelatex: true
       - uses: actions/upload-artifact@v7
         with:
-          name: orca7-zh-pdf
-          path: build/latex/orca7-zh.pdf
+          name: ${{ env.MANUAL_BASENAME }}-pdf
+          path: ${{ env.TEX_DIRECTORY }}/${{ env.MANUAL_BASENAME }}.pdf
           if-no-files-found: error
           compression-level: 0

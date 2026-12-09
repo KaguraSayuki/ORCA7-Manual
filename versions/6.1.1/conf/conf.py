@@ -1,4 +1,4 @@
-"""Build the independent ORCA 6.1.1 Chinese HTML manual."""
+"""Build the independent ORCA 6.1.1 Chinese manual."""
 from pathlib import Path
 import re
 import sys
@@ -10,12 +10,20 @@ CONF = Path(__file__).resolve().parent
 sys.path.insert(0, str(CONF.parents[2] / 'tex'))
 sys.path.insert(0, str(CONF))
 project = 'ORCA 手册'
+author = 'Max-Planck-Institut für Kohlenforschung'
+today = '2026 年 12 月 9 日'
 release = version = '6.1.1'
 language = 'zh_CN'
 extensions = ['myst_parser', 'sphinx_design', 'linuxdoc.rstFlatTable',
-              'sphinx_subfigure', 'orca_html', 'orca611_references']
+              'sphinx_subfigure', 'orca611_references']
+if not tags.has('pdf_only'):
+    extensions.append('orca_html')
+if not tags.has('html_only'):
+    extensions.extend(['orca_latex', 'orca611_latex'])
 source_suffix = {'.md': 'markdown'}
 exclude_patterns = ['html_versions.md']
+if tags.has('pdf_only'):
+    exclude_patterns.append('genindex.md')
 myst_enable_extensions = [
     'amsmath', 'colon_fence', 'deflist', 'dollarmath', 'fieldlist',
     'html_admonition', 'html_image', 'substitution', 'tasklist',

@@ -10,16 +10,19 @@ HERE = Path(__file__).resolve().parent
 def configure_latex(app, config):
     config.latex_engine = 'xelatex'
     config.latex_docclass = {'manual': 'book'}
-    config.latex_documents = [('index', 'orca7-zh.tex', config.project, config.author, 'manual')]
+    filename = 'orca7-zh.tex' if config.release == '7.0' else f'orca{config.release}-zh.tex'
+    config.latex_documents = [('index', filename, config.project, config.author, 'manual')]
     config.latex_additional_files = [str(HERE / 'cover-graphic.pdf')]
     config.latex_elements = {
         'papersize': 'a4paper',
         'pointsize': '10pt',
         'sphinxsetup': 'verbatimforcewraps=true',
         'maketitle': (HERE / 'cover.tex').read_text().replace('tex/cover-graphic.pdf', 'cover-graphic.pdf'),
-        'preamble': (HERE / 'chapter-layout.tex').read_text() + r'''
+        'preamble': (HERE / 'chapter-layout.tex').read_text()
+                    + rf'\newcommand{{\OrcaEdition}}{{{config.release}}}' + '\n'
+                    + rf'\newcommand{{\OrcaEditionDate}}{{{config.today}}}' + '\n' + r'''
 \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]
-\AtBeginDocument{\hypersetup{pdftitle={ORCA 7.0 中文手册},pdfauthor={Max-Planck-Institut für Kohlenforschung},pdfsubject={ORCA 7.0 手册中文译本}}}
+\AtBeginDocument{\hypersetup{pdftitle={ORCA \OrcaEdition{} 中文手册},pdfauthor={Max-Planck-Institut für Kohlenforschung},pdfsubject={ORCA \OrcaEdition{} 手册中文译本}}}
 \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
 \setCJKmonofont{FandolFang-Regular.otf}
 \usepackage{physics,bm,tikz,emptypage}
@@ -61,7 +64,7 @@ def configure_latex_build(app, exception):
                                  r'\RequirePackage{array}[=2024-06-01]'))
     # A longtable reuses its continuation header on every page. Link each
     # repeated footnote mark to its existing note without emitting a new label.
-    main = Path(app.outdir) / 'orca7-zh.tex'
+    main = Path(app.outdir) / app.config.latex_documents[0][1]
     source = main.read_text()
     source = re.sub(
         r'\\endfirsthead\b.*?\\endhead\b',

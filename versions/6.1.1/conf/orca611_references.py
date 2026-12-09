@@ -1,4 +1,4 @@
-"""Render FACCTs 6.1.1 citation groups and local publication lists for HTML."""
+"""Render FACCTs 6.1.1 citation groups and local publication lists for the web and print editions."""
 import json
 import re
 from pathlib import Path
@@ -14,9 +14,16 @@ BLOCK = re.compile(
 
 
 def cite(name, rawtext, text, lineno, inliner, options=None, content=None):
+    numbers = DATA["citations"][text]
+    if inliner.document.settings.env.app.builder.format == "latex":
+        # Separate adjacent superscripts so long groups can wrap between citations.
+        links = [r'\hyperref[\detokenize{bibliography:orca-ref-' + n + '}]' + '{' + n + '}'
+                 for n in numbers]
+        latex = r'\textsuperscript{[' + r',}\allowbreak{}\textsuperscript{'.join(links) + ']}'
+        return [nodes.raw(rawtext, latex, format="latex")], []
     citation = nodes.superscript()
     citation += nodes.Text("[")
-    for index, number in enumerate(DATA["citations"][text]):
+    for index, number in enumerate(numbers):
         if index:
             citation += nodes.Text(", ")
         link = addnodes.pending_xref(refdomain="std", reftype="ref",
@@ -34,7 +41,10 @@ def replace_lists(app, docname, source):
         if not group:
             return ""
         prefix = "-" if ":list: bullet" in lines else "1."
-        return "\n".join(f"{prefix} {entry}" for entry in DATA["publications"][group])
+        entries = '\n'.join(f"{prefix} {entry}" for entry in DATA["publications"][group])
+        if app.builder.format == "latex":
+            entries = entries.replace("ₙ", "$_{n}$").replace("⩾", r"$\geqslant$")
+        return entries
     source[0] = BLOCK.sub(render, source[0])
 
 

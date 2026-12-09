@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths:
       - 'zh/**'
-      - 'versions/6.1.1/**'
+      - 'versions/6.1.1/zh/**'
+      - 'versions/6.1.1/conf/conf.py'
+      - 'versions/6.1.1/conf/orca611_references.py'
+      - 'versions/6.1.1/conf/references.json'
+      - 'versions/6.1.1/conf/official-sections.json'
       - 'faccts-7.0/_images/**'
       - 'faccts-7.0/images/**'
       - 'tex/conf.py'

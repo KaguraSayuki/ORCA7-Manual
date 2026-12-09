@@ -42,6 +42,12 @@ def prepare_html_source(app, docname, source):
             1,
         )
         source[0] = source[0].replace(':caption:', ':maxdepth: 1\n:caption:', 3)
+    if app.config.release == '6.1.1' and docname == 'index':
+        source[0] = source[0].replace(
+            '[下载 FACCTs 英文原版 PDF]',
+            '[下载 6.1.1 中文 PDF](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/'
+            'v6.1.1-zh.1/orca6.1.1-zh.pdf) · [下载 FACCTs 英文原版 PDF]', 1,
+        )
     source[0] = source[0].replace(
         'src="../../_static/', 'src="https://orca-manual.mpi-muelheim.mpg.de/_static/',
     )

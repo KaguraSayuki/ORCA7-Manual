@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 project = 'ORCA 手册'
 author = 'Max-Planck-Institut für Kohlenforschung'
 release = version = '7.0'
+today = '2026 年 12 月 8 日'
 language = 'zh_CN'
 root_doc = 'index'
 extensions = [
