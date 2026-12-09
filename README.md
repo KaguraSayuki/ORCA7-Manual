@@ -5,7 +5,7 @@
 | [ORCA 7.0 阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/) | [7.0 MyST](zh/) | [中文 PDF，1,752 页](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/v7.0-zh.1/orca7-zh.pdf) |
 | [ORCA 6.1.1 阅读与搜索](https://kagurasayuki.github.io/ORCA7-Manual/6.1.1/) | [6.1.1 MyST](versions/6.1.1/zh/) | [中文 PDF，1,497 页](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/v6.1.1-zh.1/orca6.1.1-zh.pdf) |
 
-两版均为非官方中文译本，各自提供全文搜索。正文顶部显示当前版本，另一版本有对应页面时可直接跳转；独有章节提供另一版首页入口。手机和桌面均可用右下角的「官方原文 ↗」在新标签页打开 FACCTs 当前小节。点击正文引文可跳至本版书目条目，再点「官方原文 ↗」可打开英文版的同一条文献。[FACCTs 6.1 手册](https://www.faccts.de/docs/orca/6.1/manual/)
+两版均为非官方中文译本，各自提供全文搜索。点击侧栏鲸鱼标识可返回本版首页，从推荐主题进入相应章节。侧栏底部可切换到另一版本的对应页面，独有章节则链接到另一版首页。「官方原文 ↗」位于桌面侧栏底部和手机顶栏，点击可在新标签页打开 FACCTs 当前小节。点击正文引文可跳至本版书目条目，再点「官方原文 ↗」可打开英文版的同一条文献。[FACCTs 6.1 手册](https://www.faccts.de/docs/orca/6.1/manual/)
 
 Astra 根据 FACCTs 发布的 150 份英文 MyST 源文件翻译 7.0 版，排版参照 2026 年 12 月 8 日的 7.0 版英文 PDF（1,834 页）。中文版保留机构原名 Max-Planck-Institut für Kohlenforschung，沿用原版的章节、附录和文献编号。7.0 中英文 PDF 可按章节号、图表号和公式号对照。[FACCTs 官方手册](https://www.faccts.de/docs/orca/7.0/manual/)
 

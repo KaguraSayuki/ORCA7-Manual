@@ -1,0 +1,10 @@
+<nav class="manual-tools" aria-label="手册工具">
+  <a class="version-link" href="{{ version_href }}"
+     title="打开 ORCA {{ other_version }} {{ '首页' if version_fallback or pagename == master_doc else '对应页面' }}">
+    <span aria-hidden="true">⇄</span> {{ other_version }} {{ '首页' if version_fallback or pagename == master_doc else '对应页' }}
+  </a>
+  <a id="official-link" href="https://www.faccts.de/docs/orca/{{ official_version }}/manual/{{ pagename|e }}.html"
+     target="_blank" rel="noopener" title="在新标签页打开当前阅读位置的官方英文原文">
+    官方原文 <span aria-hidden="true">↗</span>
+  </a>
+</nav>

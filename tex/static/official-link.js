@@ -3,6 +3,12 @@
   const article = document.getElementById("furo-main-content");
   if (!link || !article) return;
 
+  // Furo swaps the sidebar for a sticky header on narrow screens.
+  const mobileLink = link.cloneNode(true);
+  mobileLink.removeAttribute("id");
+  mobileLink.className = "mobile-official";
+  document.querySelector(".mobile-header .header-right").prepend(mobileLink);
+  const links = [link, mobileLink];
   const officialPage = new URL(link.href);
   const fragments = JSON.parse(document.getElementById("official-fragments").textContent);
   const selector = 'section[id], li[id^="orca-ref-"]';
@@ -26,6 +32,11 @@
   }
 
   function readingPosition() {
+    // On a short final section its heading may never reach the top of the window.
+    const page = document.scrollingElement;
+    if (page.scrollTop > 0 && page.scrollHeight - page.scrollTop - page.clientHeight <= 2) {
+      return landmarks.at(-1);
+    }
     const top = Math.max(0, header?.getBoundingClientRect().bottom || 0) + 20;
     let start = 0;
     let end = landmarks.length;
@@ -44,7 +55,9 @@
       position = position.parentElement?.closest(selector);
     }
     officialPage.hash = position ? fragments[position.id] : "";
-    if (link.href !== officialPage.href) link.href = officialPage.href;
+    for (const control of links) {
+      if (control.href !== officialPage.href) control.href = officialPage.href;
+    }
   }
 
   let scheduled = false;
@@ -73,7 +86,9 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) followPermalink();
   });
-  link.addEventListener("focus", updateLink);
-  link.addEventListener("click", updateLink);
+  for (const control of links) {
+    control.addEventListener("focus", updateLink);
+    control.addEventListener("click", updateLink);
+  }
   followPermalink();
 })();

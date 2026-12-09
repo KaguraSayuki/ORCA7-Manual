@@ -1,14 +1,31 @@
 {% extends "!page.html" %}
 
-{% block body %}
-  <nav class="manual-versions" aria-label="手册版本">
-    <span>当前版本 <strong>ORCA {{ release }}</strong></span>
-    <a href="{{ version_href }}">ORCA {{ other_version }}{% if version_fallback or pagename == 'index' %} 首页{% else %} 对应页面{% endif %}</a>
-  </nav>
+{% block content %}
+  {% if pagename == master_doc %}
+    <nav class="home-topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">推荐主题</h2>
+      <div class="topic-grid">
+        {% for title, image, doc, anchor in home_topics %}
+          <a href="{{ pathto(doc) }}#{{ anchor }}">
+            <img alt="" src="{{ pathto('_static/topics/' ~ image ~ '.svg', 1) }}">
+            <span>{{ title }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </nav>
+  {% endif %}
   {{ super() }}
-  <a id="official-link" href="https://www.faccts.de/docs/orca/{{ official_version }}/manual/{{ pagename|e }}.html"
-     target="_blank" rel="noopener" title="在新标签页打开当前位置的官方英文原文">
-    官方原文 <span aria-hidden="true">↗</span>
-  </a>
+{% endblock %}
+
+{% block footer %}
+  {{ super() }}
+  <div class="source-tools">
+    {% include "components/view-this-page.html" %}
+    {% include "components/edit-this-page.html" %}
+  </div>
+{% endblock %}
+
+{% block body %}
+  {{ super() }}
   <script type="application/json" id="official-fragments">{{ official_fragments|tojson }}</script>
 {% endblock %}

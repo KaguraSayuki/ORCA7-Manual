@@ -4,6 +4,7 @@ from pathlib import Path
 
 from docutils import nodes
 import json
+import re
 
 HERE = Path(__file__).resolve().parent
 
@@ -11,6 +12,12 @@ HERE = Path(__file__).resolve().parent
 def configure_html(app, config):
     config.html_theme = 'furo'
     config.html_title = f'ORCA {config.release} 中文手册'
+    config.html_logo = str(HERE / 'static/orca.svg')
+    config.html_favicon = config.html_logo
+    config.html_sidebars = {'**': [
+        'sidebar/brand.html', 'sidebar/search.html', 'sidebar/scroll-start.html',
+        'sidebar/navigation.html', 'sidebar/scroll-end.html', 'manual-tools.html',
+    ]}
     config.html_search_language = 'zh'
     config.templates_path = [str(HERE / 'templates')]
     config.html_static_path = [str(HERE / 'static')]
@@ -23,6 +30,16 @@ def configure_html(app, config):
     }
     config.html_show_copyright = False
     config.html_theme_options = {
+        'light_css_variables': {
+            'color-brand-primary': '#007582', 'color-brand-content': '#007582',
+            'color-sidebar-item-background--current': '#e1f2f3',
+        },
+        'dark_css_variables': {
+            'color-brand-primary': '#00aec3', 'color-brand-content': '#00aec3',
+            'color-sidebar-item-background--current': '#19292c',
+            'topic-art-filter': 'invert(1) hue-rotate(180deg)',
+        },
+        'top_of_page_buttons': [],
         'source_repository': 'https://github.com/KaguraSayuki/ORCA7-Manual/',
         'source_branch': 'main',
         'source_directory': 'zh/' if config.release == '7.0' else 'versions/6.1.1/zh/',
@@ -43,6 +60,7 @@ def prepare_html_source(app, docname, source):
         )
         source[0] = source[0].replace(':caption:', ':maxdepth: 1\n:caption:', 3)
     if app.config.release == '6.1.1' and docname == 'index':
+        source[0] = re.sub(r'^常用主题：.*\n', '', source[0], flags=re.MULTILINE)
         source[0] = source[0].replace(
             '[下载 FACCTs 英文原版 PDF]',
             '[下载 6.1.1 中文 PDF](https://github.com/KaguraSayuki/ORCA7-Manual/releases/download/'
@@ -109,6 +127,17 @@ def add_official_links(app, pagename, templatename, context, doctree):
         if len(roots) == 1:
             map_children(roots[0], published['page_number'])
     current = app.config.release
+    if pagename == app.config.root_doc:
+        topics = [
+            ('DFT', 'dft', 'sec:modelchemistries.dft'),
+            ('DLPNO-CC', 'dlpnoccsdt', 'sec:modelchemistries.mdci.localcorrelation'),
+            ('构象搜索（GOAT）', 'goat', 'sec:structurereactivity.goat'),
+        ]
+        if current == '7.0':
+            topics.append(('SURFF', 'Surff', 'sec:modelchemistries.surff'))
+        labels = app.env.domains['std'].labels
+        context['home_topics'] = [(title, image, *labels[label][:2])
+                                  for title, image, label in topics]
     other, prefix = ('6.1.1', '6.1.1/') if current == '7.0' else ('7.0', '../')
     peer = HERE.parent / ('versions/6.1.1/zh' if current == '7.0' else 'zh')
     target = chapter_index(peer).get(chapter_key(pagename))
